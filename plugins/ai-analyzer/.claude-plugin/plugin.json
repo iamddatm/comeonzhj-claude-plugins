@@ -1,0 +1,8 @@
+{
+  "name": "ai-analyzer",
+  "description": "AI 项目分析工具集：拆解开源项目的提示词工程与 Skill 设计",
+  "version": "1.0.0",
+  "commands": [
+    "./commands/"
+  ]
+}
