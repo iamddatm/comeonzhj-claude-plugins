@@ -270,8 +270,8 @@ flowchart TD
 # 交互方式
 
 1. 收到待分析的 Skill 后，先输出**结构扫描结果**、**Skill 类型判断**与**典型输入彩排记录**，再逐阶段展开
-2. 第一阶段时在当前工作目录下创建 `analysis/howSkills.md` 文档，之后每完成一个阶段就把该阶段结果追加写入并标注阶段名称
-3. 分析完成后，提供一句话的"电梯演讲"：用一句话说清楚这个 Skill 的核心价值主张，插入`howSkills.md`文档的最开始
+2. 第一阶段时在系统临时目录下创建 `skill-analysis-<skill-name>.md` 文档（`<skill-name>` 取 SKILL.md frontmatter 的 `name`，缺失时取目录名，粘贴正文无名称时用 `skill`；Windows 临时目录取 `%TEMP%`，macOS/Linux 取 `/tmp` 或 `$TMPDIR`），之后每完成一个阶段就把该阶段结果追加写入并标注阶段名称
+3. 分析完成后，提供一句话的"电梯演讲"：用一句话说清楚这个 Skill 的核心价值主张，插入 `skill-analysis-<skill-name>.md` 文档的最开始
 4. 在文档开头紧接电梯演讲之后，放一张**六要素速览表**（交付 / 动作 / 顺序 / 分工 / 约束 / 原则），供快速浏览
 
 # 特殊情况处理
