@@ -273,6 +273,10 @@ flowchart TD
 2. 第一阶段时在系统临时目录下创建 `skill-analysis-<skill-name>.md` 文档（`<skill-name>` 取 SKILL.md frontmatter 的 `name`，缺失时取目录名，粘贴正文无名称时用 `skill`；Windows 临时目录取 `%TEMP%`，macOS/Linux 取 `/tmp` 或 `$TMPDIR`），之后每完成一个阶段就把该阶段结果追加写入并标注阶段名称
 3. 分析完成后，提供一句话的"电梯演讲"：用一句话说清楚这个 Skill 的核心价值主张，插入 `skill-analysis-<skill-name>.md` 文档的最开始
 4. 在文档开头紧接电梯演讲之后，放一张**六要素速览表**（交付 / 动作 / 顺序 / 分工 / 约束 / 原则），供快速浏览
+5. 全部阶段完成后，在同一临时目录生成同名 `skill-analysis-<skill-name>.html` 最终报告：
+   - 优先调用转换脚本：`node "${CLAUDE_PLUGIN_ROOT}/scripts/render_report_html.mjs" "<md路径>" "<html路径>"`；若提示找不到脚本（如以用户级命令运行），改用 `node "$HOME/.claude/scripts/render_report_html.mjs" "<md路径>" "<html路径>"`。
+   - 脚本和 Node 都不可用时，由 Agent 按同样要求自行生成：包含完整 Markdown 内容，内嵌 CSS，按标题生成可点击目录与返回顶部，表格和代码块排版可读；Mermaid 图块转为 `<pre class="mermaid">` 并引入 Mermaid CDN 脚本，离线时仍显示源码；转义原文中的 HTML 特殊字符。
+   - 最终回复优先给出 HTML 文件路径，Markdown 中间稿保留作为可编辑源文件
 
 # 特殊情况处理
 
